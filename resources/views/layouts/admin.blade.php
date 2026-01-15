@@ -269,16 +269,80 @@
             display: block;
         }
         
-        /* Responsive */
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .container {
+                padding: 1.5rem;
+            }
+        }
+
         @media (max-width: 991px) {
             .sidebar {
                 width: 250px;
             }
         }
         
-        @media (max-width: 576px) {
+        @media (max-width: 768px) {
+            .top-header {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+            
+            .logo-section {
+                flex: 1;
+            }
+            
+            .search-bar {
+                order: 3;
+                flex: 100%;
+                max-width: 100%;
+                margin: 0;
+            }
+            
+            .profile-section {
+                gap: 0.5rem;
+            }
+            
             .profile-info {
                 display: none;
+            }
+            
+            .logo img {
+                width: 45px;
+                height: 45px;
+            }
+            
+            .logo-text {
+                font-size: 1.3rem;
+            }
+            
+            .content-area {
+                padding: 1rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .hamburger {
+                font-size: 1.3rem;
+            }
+            
+            .logo img {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .logo-text {
+                font-size: 1.1rem;
+            }
+            
+            .profile-avatar {
+                width: 35px;
+                height: 35px;
+                font-size: 0.9rem;
             }
         }
     </style>

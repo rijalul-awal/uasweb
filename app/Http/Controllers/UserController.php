@@ -97,6 +97,7 @@ class UserController extends Controller
         
         if (!empty($validated['password'])) {
             $user->password = Hash::make($validated['password']);
+            $user->hashed_password = Hash::make($validated['password']);
         }
         
         $user->save();

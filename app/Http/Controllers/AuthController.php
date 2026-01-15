@@ -256,29 +256,49 @@ class AuthController extends Controller
 
         // Kirim email dengan OTP (jika SMTP sudah dikonfigurasi)
         $mailConfigured = env('MAIL_USERNAME') && env('MAIL_USERNAME') !== 'your-email@gmail.com';
+        $emailSent = false;
+        $emailError = null;
+        
+        \Log::info('=== FORGOT PASSWORD - SEND OTP ===');
+        \Log::info('Mail configured: ' . ($mailConfigured ? 'YES' : 'NO'));
+        \Log::info('MAIL_USERNAME: ' . env('MAIL_USERNAME'));
+        \Log::info('Target email: ' . $request->email);
+        \Log::info('OTP: ' . $otp);
         
         if ($mailConfigured) {
             try {
+                \Log::info('Attempting to send email...');
                 Mail::send('emails.forgot-password', ['otp' => $otp, 'email' => $request->email], function($message) use ($request) {
                     $message->to($request->email);
                     $message->subject('Reset Password - OTP Verification');
                 });
-
-                return redirect()->route('verify.otp.form')->with([
-                    'success' => 'OTP telah dikirim ke email Anda',
-                    'email' => $request->email
-                ]);
+                $emailSent = true;
+                \Log::info('✅ Email sent successfully!');
             } catch (\Exception $e) {
-                return back()->withErrors(['email' => 'Gagal mengirim email: ' . $e->getMessage()])->withInput();
+                $emailError = $e->getMessage();
+                \Log::error('❌ Email failed: ' . $emailError);
+                \Log::error('Stack trace: ' . $e->getTraceAsString());
             }
-        } else {
-            // Mode testing: Tampilkan OTP di halaman (tanpa kirim email)
-            return redirect()->route('verify.otp.form')->with([
-                'success' => '⚠️ MODE TESTING - OTP Anda: ' . $otp . ' (Berlaku 15 menit)',
-                'email' => $request->email,
-                'otp_display' => $otp
-            ]);
         }
+
+        // Selalu tampilkan OTP di layar (untuk development/backup)
+        $message = $emailSent 
+            ? '✅ OTP telah dikirim ke email Anda: ' . $request->email 
+            : '⚠️ MODE TESTING - Email belum dikonfigurasi';
+        
+        if ($emailError) {
+            $message = '⚠️ Gagal kirim email: ' . $emailError;
+        }
+        
+        \Log::info('Final message: ' . $message);
+        \Log::info('===================================');
+
+        return redirect()->route('verify.otp.form')->with([
+            'success' => $message,
+            'email' => $request->email,
+            'otp_display' => $otp,  // Selalu tampilkan OTP di layar
+            'email_sent' => $emailSent
+        ]);
     }
 
     // Menampilkan form verifikasi OTP
@@ -351,6 +371,7 @@ class AuthController extends Controller
         }
 
         $user->password = Hash::make($request->password);
+        $user->hashed_password = Hash::make($request->password);
         $user->save();
 
         // Hapus token reset

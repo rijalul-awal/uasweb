@@ -143,6 +143,22 @@
             </div>
         @endif
 
+        @if(session('otp_display'))
+            <div class="alert alert-success" style="background: rgba(255, 193, 7, 0.2); border: 2px solid #ffc107; color: #ffd54f; font-size: 16px; font-weight: 600; text-align: center; padding: 20px;">
+                <div style="font-size: 12px; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px;">
+                    @if(session('email_sent'))
+                        📧 OTP juga dikirim ke email Anda
+                    @else
+                        ⚠️ OTP Anda (Email belum dikonfigurasi)
+                    @endif
+                </div>
+                <div style="font-size: 32px; letter-spacing: 8px; font-family: 'Courier New', monospace;">
+                    {{ session('otp_display') }}
+                </div>
+                <div style="font-size: 11px; margin-top: 10px; opacity: 0.8;">Berlaku 15 menit</div>
+            </div>
+        @endif
+
         @if($errors->any())
             <div class="alert">
                 @foreach($errors->all() as $error)

@@ -272,6 +272,58 @@
         color: #9ca3af;
         cursor: pointer;
     }
+
+    /* Responsive Design */
+    @media (max-width: 1200px) {
+        .stats-row {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .stats-row {
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+        
+        .table-responsive {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .user-table {
+            min-width: 600px;
+        }
+        
+        .btn-group {
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .btn {
+            width: 100%;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .stat-box {
+            padding: 1.2rem;
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+        }
+        
+        .stat-label {
+            font-size: 0.85rem;
+        }
+        
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            font-size: 0.9rem;
+        }
+    }
 </style>
 @endpush
 

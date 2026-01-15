@@ -16,17 +16,21 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // User test untuk login
+        $hashedPassword = bcrypt('password123');
         User::factory()->create([
             'name' => 'Admin Test',
             'email' => 'admin@test.com',
-            'password' => bcrypt('password123'),
+            'password' => $hashedPassword,
+            'hashed_password' => $hashedPassword,
         ]);
 
         // User tambahan
+        $hashedPassword2 = bcrypt('password123');
         User::factory()->create([
             'name' => 'John Doe',
             'email' => 'john@example.com',
-            'password' => bcrypt('password123'),
+            'password' => $hashedPassword2,
+            'hashed_password' => $hashedPassword2,
         ]);
 
         // Generate additional users

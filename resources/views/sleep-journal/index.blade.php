@@ -14,6 +14,7 @@
     
     .content-area {
         padding: 2rem;
+        overflow-x: hidden;
     }
     
     .page-header {
@@ -44,6 +45,9 @@
         display: grid;
         grid-template-columns: 380px 1fr;
         gap: 2rem;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
     }
     
     /* Left Panel */
@@ -172,6 +176,99 @@
     
     .chart-container {
         height: 280px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1200px) {
+        .stats-row {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        
+        .content-wrapper {
+            grid-template-columns: 1fr;
+        }
+        
+        .left-panel, .right-panel {
+            min-width: 0;
+            width: 100%;
+            max-width: 100%;
+        }
+        
+        .journal-list {
+            max-height: 400px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .content-area {
+            padding: 1rem;
+        }
+        
+        .page-header {
+            flex-direction: column;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+        
+        .period-selector {
+            width: 100%;
+        }
+        
+        .content-wrapper {
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+        
+        .left-panel, .right-panel {
+            min-width: 0;
+            width: 100%;
+            max-width: 100%;
+        }
+        
+        .stats-row {
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+        
+        .journal-stats {
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+        
+        .table-responsive {
+            overflow-x: auto;
+        }
+        
+        .btn-group {
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .btn {
+            width: 100%;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .stat-box {
+            padding: 1.2rem;
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+        }
+        
+        .chart-container {
+            height: 220px;
+        }
+        
+        .journal-item {
+            padding: 1.2rem;
+        }
+        
+        .stat-item-icon {
+            font-size: 2rem;
+        }
     }
 </style>
 @endpush

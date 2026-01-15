@@ -14,6 +14,7 @@
     
     .content-area {
         padding: 2rem;
+        overflow-x: hidden;
     }
     
     .page-header {
@@ -35,6 +36,9 @@
         grid-template-columns: repeat(4, 1fr);
         gap: 1.5rem;
         margin-bottom: 2rem;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
     }
     
     .stat-box {
@@ -44,6 +48,8 @@
         display: flex;
         align-items: center;
         gap: 1rem;
+        min-width: 0;
+        box-sizing: border-box;
     }
     
     .stat-box-icon {
@@ -175,6 +181,82 @@
     .alert-time {
         font-size: 0.75rem;
         color: #6b7280;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1200px) {
+        .stats-row {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        
+        .stat-box {
+            min-width: 0;
+            width: 100%;
+        }
+        
+        .stats-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .content-area {
+            padding: 1rem;
+        }
+        
+        .page-header {
+            flex-direction: column;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+        
+        .stats-row {
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+        
+        .stat-box {
+            min-width: 0;
+            width: 100%;
+            max-width: 100%;
+        }
+        
+        .stats-grid {
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+        
+        .table-responsive {
+            overflow-x: auto;
+        }
+        
+        .report-card {
+            padding: 1rem;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .stat-box {
+            padding: 1.2rem;
+        }
+        
+        .stat-card {
+            padding: 1.2rem;
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+        }
+        
+        .stat-label {
+            font-size: 0.85rem;
+        }
+        
+        .stat-box-icon {
+            width: 40px;
+            height: 40px;
+            font-size: 20px;
+        }
     }
 </style>
 @endpush
